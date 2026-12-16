@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="hu" data-template="eskuvoisemak/vintage" data-palette="klasszikus" data-fonts="klasszikus" data-project-id="proj-123" data-rsvp-api="https://nevjegyonline.hu">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://nevjegyonline.hu; img-src 'self' data: https://images.unsplash.com https://placehold.co; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'unsafe-inline' https://cdn.tailwindcss.com; frame-src https://maps.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="meta.title" data-name-format="szovegben">Anna &amp; Balázs Esküvője</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // A sablon eddig nem hasznalt tailwind.config-ot; a szerkesztosav editor-szinei
+        // miatt kell (bg-editor-bg / bg-editor-orange / bg-editor-green).
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Editor színek
+                        editor: {
+                            bg: '#1a202c',
+                            orange: '#e67e22',
+                            green: '#27ae60'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link id="google-fonts-link" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Great+Vibes&amp;family=Montserrat:wght@300;400;600&amp;display=swap" rel="stylesheet">
+    <style>
+        /* ARCULAT: szinpaletta (klasszikus) + betutipus (klasszikus) */
+        :root {
+            --vintage-cream: 253 251 247;
+            --vintage-gold: 197 160 89;
+            --vintage-rose: 212 163 163;
+            --vintage-text: 74 68 63;
+            --vintage-gold-dark: 176 142 74;
+            --font-display: 'Playfair Display';
+            --font-script: 'Great Vibes';
+            --font-body: 'Montserrat';
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: rgb(var(--vintage-cream));
+            color: rgb(var(--vintage-text));
+            font-family: var(--font-body), sans-serif;
+            padding-top: 64px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display), serif;
+        }
+
+        .cursive {
+            font-family: var(--font-script), cursive;
+            /* A script fontok (Great Vibes, Parisienne, Alex Brush) ink boxa ~1.5-1.9em:
+               kisebb line-heightnal a fel- es lenyulo szarak a szomszed sorokba lognanak.
+               !important: a text-6xl/8xl utility (line-height: 1) ellen is vedjen. */
+            line-height: 1.4 !important;
+        }
+
+        body { padding-bottom: 190px; }
+        @media (min-width: 1024px) { body { padding-bottom: 100px; } }
+
+        nav {
+            background: rgb(var(--vintage-cream) / 0.98);
+            border-bottom: 1px solid rgb(var(--vintage-gold) / 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: rgb(var(--vintage-gold));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('images/photo-1523438885200-e635ba2c371e-w1920.jpg');
+            background-size: cover;
+            background-position: center;
+            /* Mobilon fel fejlecnyi sav marad a hero folott, hogy a felso sor
+               (hero.text_1) ne csusszon a menusav ala; desktopon nincs sav. */
+            margin-top: 32px;
+            height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .hero-section { margin-top: 0; }
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(transparent, rgb(var(--vintage-cream)));
+        }
+
+        .border-ornament {
+            border: 2px solid rgb(var(--vintage-gold));
+            padding: 2rem;
+            position: relative;
+            background: rgb(var(--vintage-cream) / 0.9);
+        }
+
+        .btn-vintage {
+            background-color: rgb(var(--vintage-gold));
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            /* A zaro betu utani letter-spacing ellensulyozasa, hogy a felirat
+               optikailag kozepen uljon. */
+            text-indent: 2px;
+            font-weight: bold;
+        }
+
+        .btn-vintage:hover {
+            background-color: rgb(var(--vintage-gold-dark));
+            transform: translateY(-2px);
+        }
+
+        .countdown-box {
+            background: white;
+            border: 1px solid rgb(var(--vintage-gold));
+            padding: 1rem;
+            min-width: 80px;
+            color: rgb(var(--vintage-text));
+        }
+
+        .card-vintage {
+            background: white;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card-vintage:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: rgb(var(--vintage-gold));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: white;
+            border: 2px solid rgb(var(--vintage-gold));
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+
+        .right::after { left: -8px; }
+
+        /* 767px: az oldal minden mas resze a Tailwind md (768px) hataron valt,
+           601-767px kozott kulonben ketoszlopos timeline + mobil nav keveredne. */
+        @media screen and (max-width: 767.98px) {
+            .timeline-container::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; text-align: left; }
+            /* A pott 16px szeles (border-box): kozepe (24+8=32) essen egybe
+               a 2px-es vonal kozepevel (31+1=32). */
+            .timeline-item::after { left: 24px; }
+            .left { left: 0; }
+            .right { left: 0; }
+        }
+
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 400px;
+            padding: 1rem 0;
+        }
+
+        /* --- Mobil-fix: ne logjon ki a tartalom --- */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        h1, h2, h3, h4, p, li, span, strong, a, button {
+            overflow-wrap: break-word;
+        }
+
+        @media (max-width: 767px) {
+            /* Hosszu magyar szavak elvalasztasa (lang="hu").
+               A h1 szandekosan kimarad: a par nevet nem valasztjuk el (Pe-ter). */
+            h2, h3, h4 {
+                hyphens: auto;
+                -webkit-hyphens: auto;
+                word-break: break-word;
+            }
+        }
+
+        /* A horgony-ugras ne csusszon a fix fejlec ala (a nav ~4.5rem magas). */
+        section[id], header[id] { scroll-margin-top: 4.5rem; }
+
+        /* Dizajn-valaszto modal (bezsKozmetika mintajara) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+    </style>
+</head>
+<body>
+<!-- Rejtett fajl input a kepfeltolteshez -->
+
+
+    <!-- Editor Toolbar -->
+    
+
+    
+
+
+    <!-- Galeria kep torlesenek megerositese -->
+    
+
+    
+
+    <nav class="fixed top-0 left-0 w-full z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="cursive text-2xl text-[rgb(var(--vintage-gold))]" data-key="nav.link_1" data-name-format="monogram">A &amp; B</a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#meghivo" class="nav-link" data-key="nav.link_2">Meghívó</a>
+                <a href="#info" class="nav-link" data-key="nav.link_3">Helyszín</a>
+                <a href="#menetrend" class="nav-link" data-key="nav.link_4">Menetrend</a>
+                <a href="#rsvp" class="nav-link" data-key="nav.link_5">RSVP</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-[rgb(var(--vintage-gold))] focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden bg-[rgb(var(--vintage-cream))] border-t border-gray-100 flex flex-col items-center space-y-4">
+            <a href="#meghivo" class="nav-link mobile-link" data-key="nav_mobile.link_1">Meghívó</a>
+            <a href="#info" class="nav-link mobile-link" data-key="nav_mobile.link_2">Helyszín</a>
+            <a href="#menetrend" class="nav-link mobile-link" data-key="nav_mobile.link_3">Menetrend</a>
+            <a href="#rsvp" class="nav-link mobile-link" data-key="nav_mobile.link_4">RSVP</a>
+        </div>
+    </nav>
+
+    <section class="hero-section group/kep" data-image-key="hero.background" data-image-type="hero-bg" data-image-overlay="linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35))" data-image-src="images/photo-1523438885200-e635ba2c371e-w1920.jpg" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('images/photo-1523438885200-e635ba2c371e-w1920.jpg'); background-size: cover; background-position: center;">
+        <!-- Háttérkép-szerkesztő panel (sarokba lebegtetve, hogy ne takarja a szöveget) -->
+        
+
+        <!-- relative z-10: a .hero-section::after atuszo gradiens kulonben a
+             visszaszamlalo dobozokra festene ra. -->
+        <div class="px-4 relative z-10">
+            <p class="mt-[3mm] md:mt-0 text-xl mb-4 uppercase tracking-[0.3em] mr-[-0.3em]" data-key="hero.text_1">Nagy szeretettel meghívunk</p>
+            <h1 class="text-6xl md:text-8xl mb-4 cursive name-sync" data-key="hero.title_1">Anna &amp; Balázs</h1>
+            <p class="text-2xl italic font-serif" data-key="hero.text_2">Esküvőjére</p>
+            <p class="mt-4 text-lg font-light tracking-widest date-sync" data-date-format="vintage" data-key="hero.text_3">2027. JÚNIUS 6. | 14:30</p>
+            
+            <div class="mt-8 flex flex-wrap justify-center gap-4" id="countdown">
+                <div class="countdown-box"><span id="days" class="block text-3xl font-bold">00</span> <span data-key="countdown.label_1">nap</span></div>
+                <div class="countdown-box"><span id="hours" class="block text-3xl font-bold">00</span> <span data-key="countdown.label_2">óra</span></div>
+                <div class="countdown-box"><span id="minutes" class="block text-3xl font-bold">00</span> <span data-key="countdown.label_3">perc</span></div>
+                <div class="countdown-box"><span id="seconds" class="block text-3xl font-bold">00</span> <span data-key="countdown.label_4">mp</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="meghivo" class="py-24 px-4 text-center">
+        <div class="max-w-2xl mx-auto border-ornament">
+            <h2 class="text-4xl mb-6" data-key="invite.title_1">"Megtaláltam, akit szeret a szívem"</h2>
+            <p class="leading-relaxed mb-8 italic" data-key="invite.text_1">Szeretettel várjuk családunkat és barátainkat, hogy tanúi legyenek fogadalmunknak és velünk ünnepeljenek életünk legszebb napján.</p>
+            <p class="text-xl font-bold uppercase tracking-widest text-[rgb(var(--vintage-gold))] date-sync" data-date-format="nagybetus-ido" data-key="invite.text_2">
+                2027. JÚNIUS 6. 14:30
+            </p>
+        </div>
+    </section><section id="info" class="py-12">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8">
+            <div class="card-vintage p-8 text-center">
+                <div class="mb-4 text-4xl text-[rgb(var(--vintage-gold))]" data-key="info.text_1">💍</div>
+                <h3 class="text-2xl mb-4" data-key="info.title_1">Szertartás</h3>
+                <p data-key="info.text_2">14:30 órakor</p>
+                <p data-key="info.text_3">Belvárosi Plébániatemplom</p>
+                <p class="text-sm mt-2 text-gray-500 map-sync" data-map="szertartas" data-map-cim data-key="contact.address_val"></p>
+                <!-- A terkep a fenti cimsor alapjan frissul. A wrapper es az iframe
+                     SZANDEKOSAN nem szerkesztheto: a terkepet a cim atirasa allitja at. -->
+                
+            </div>
+            <div class="card-vintage p-8 text-center">
+                <div class="mb-4 text-4xl text-[rgb(var(--vintage-gold))]" data-key="info.text_4">🥂</div>
+                <h3 class="text-2xl mb-4" data-key="info.title_2">Fogadás</h3>
+                <p data-key="info.text_5">18:00 órától</p>
+                <p class="map-sync" data-map="fogadas" data-key="info.text_6">Vintage Kert Étterem</p>
+                <p class="text-sm mt-2 text-gray-500 map-sync" data-map="fogadas" data-map-cim data-key="info.text_7"></p>
+                <!-- A terkep a fenti cimsor alapjan frissul. A wrapper es az iframe
+                     SZANDEKOSAN nem szerkesztheto: a terkepet a cim atirasa allitja at. -->
+                
+            </div>
+            <div class="card-vintage p-8 text-center">
+                <div class="mb-4 text-4xl text-[rgb(var(--vintage-gold))]" data-key="info.text_8">🎁</div>
+                <h3 class="text-2xl mb-4" data-key="info.title_3">Nászajándék</h3>
+                <p data-key="info.text_9">A legnagyobb ajándék a jelenlétetek.</p>
+                <p class="text-sm mt-2 text-gray-500 italic" data-key="info.text_10">Amennyiben hozzá szeretnétek járulni a közös kezdésünkhöz, egy kis boríték is bőven elég.</p>
+            </div>
+        </div>
+    </section><section id="menetrend" class="py-24 bg-white">
+        <h2 class="text-4xl text-center mb-16" data-key="program.title_1">A Nap Menetrendje</h2>
+        <div class="timeline-container px-4">
+            <div class="timeline-item left">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_2">14:30</h3>
+                    <p class="font-serif italic" data-key="program.text_1">Vendégvárás és Gyülekező</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_3">15:00</h3>
+                    <p class="font-serif italic" data-key="program.text_2">Házasságkötési Szertartás</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_4">16:00</h3>
+                    <p class="font-serif italic" data-key="program.text_3">Gratulációk és Csoportképek</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_5">17:30</h3>
+                    <p class="font-serif italic" data-key="program.text_4">Érkezés a Vacsora Helyszínére</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_6">19:00</h3>
+                    <p class="font-serif italic" data-key="program.text_5">Ünnepi Vacsora</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_7">21:00</h3>
+                    <p class="font-serif italic" data-key="program.text_6">Torta és Nyitótánc</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="content">
+                    <h3 class="text-xl font-bold text-[rgb(var(--vintage-gold))]" data-key="program.title_8">22:00</h3>
+                    <p class="font-serif italic" data-key="program.text_7">Buli Hajnalig</p>
+                </div>
+            </div>
+        </div>
+    </section><section id="galeria" class="py-24 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-14">
+                <span class="cursive text-4xl text-[rgb(var(--vintage-gold))] block mb-2">Kedvenc pillanataink</span>
+                <h2 class="text-4xl">Galéria</h2>
+                <div class="w-16 h-px bg-[rgb(var(--vintage-gold))] mx-auto mt-5 opacity-60"></div>
+            </div>
+
+            <!-- A text-[...] szin a "+ Új kép hozzáadása" csempe border-current ertekehez
+                 kell, igy a kozos JS-bol minden sablonban a sajat arany jon ki. -->
+            <div id="gallery-container" data-collection="gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-5 text-[rgb(var(--vintage-gold))]"><div class="gallery-item card-vintage group/kep relative overflow-hidden rounded-none aspect-square" data-item>
+                    <img data-field="image" src="images/photo-1542338347-4fff3276af78-w600.jpg" alt="Galéria kép 1" class="w-full h-full object-cover">
+                    <!-- Képszerkesztő Overlay -->
+                    
+                </div><div class="gallery-item card-vintage group/kep relative overflow-hidden rounded-none aspect-square" data-item>
+                    <img data-field="image" src="images/photo-1494774157365-9e04c6720e47-w600.jpg" alt="Galéria kép 1" class="w-full h-full object-cover">
+                    <!-- Képszerkesztő Overlay -->
+                    
+                </div><div class="gallery-item card-vintage group/kep relative overflow-hidden rounded-none aspect-square" data-item>
+                    <img data-field="image" src="images/photo-1474552226712-ac0f0961a954-w600.jpg" alt="Galéria kép 1" class="w-full h-full object-cover">
+                    <!-- Képszerkesztő Overlay -->
+                    
+                </div><div class="gallery-item card-vintage group/kep relative overflow-hidden rounded-none aspect-square" data-item>
+                    <img data-field="image" src="images/photo-1490723186985-6d7672633c86-w600.jpg" alt="Galéria kép 1" class="w-full h-full object-cover">
+                    <!-- Képszerkesztő Overlay -->
+                    
+                </div><div class="gallery-item card-vintage group/kep relative overflow-hidden rounded-none aspect-square" data-item>
+                    <img data-field="image" src="images/photo-1512790941078-1158a9cc3255-w600.jpg" alt="Galéria kép 1" class="w-full h-full object-cover">
+                    <!-- Képszerkesztő Overlay -->
+                    
+                </div><div class="gallery-item card-vintage group/kep relative overflow-hidden rounded-none aspect-square" data-item>
+                    <img data-field="image" src="images/photo-1503516459261-40c66117780a-w600.jpg" alt="Galéria kép 1" class="w-full h-full object-cover">
+                    <!-- Képszerkesztő Overlay -->
+                    
+                </div></div>
+        </div>
+    </section><section id="rsvp" class="py-24 px-4 bg-[rgb(var(--vintage-cream))]">
+        <div class="max-w-xl mx-auto border-ornament">
+            <h2 class="text-4xl text-center mb-8" data-key="rsvp.title_1">Visszajelzés</h2>
+            <p class="text-center mb-8 italic text-sm text-gray-600" data-key="rsvp.text_1">Kérjük, legkésőbb 2027. május 1-ig jelezzetek vissza!</p>
+            
+            <form id="rsvp-form" class="space-y-4" onsubmit="event.preventDefault(); showToast('Köszönjük a visszajelzést!');">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_1">Név / Nevek</label>
+                    <input type="text" required class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
+                </div>
+                <div>
+                    <label for="guestAge" class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_13">Életkorod (nem kötelező)</label>
+                    <input type="number" id="guestAge" min="1" max="120" class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_2">Ott leszel?</label>
+                    <select class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
+                        <!-- Az <option>-on a contenteditable nem mukodik (a bongeszo natav
+                             widgetet rajzol) - a data-key round-trip viszont megmarad. -->
+                        <option data-key="rsvp.text_2">Igen, ott leszünk!</option>
+                        <option data-key="rsvp.text_3">Sajnos nem tudunk menni.</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_3">Vendégek száma</label>
+                    <input type="number" id="guests" oninput="kiserokFrissit()" min="0" max="10" value="2" class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
+                    <div id="guestDetails" class="space-y-3 mt-3"></div>
+                </div>
+
+                <!-- Szállásfoglalási igény -->
+                <div>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="needAccommodation" onchange="szallasFrissit()" class="w-4 h-4">
+                        <span class="block text-xs uppercase tracking-widest mb-1 mb-0" data-key="rsvp.label_14">Szállásfoglalásban segítsünk?</span>
+                    </label>
+                    <div id="accommodationDetails" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                        <div>
+                            <label for="accommodationPeople" class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_15">Hány főnek?</label>
+                            <input type="number" id="accommodationPeople" min="1" max="99" class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
+                        </div>
+                        <div>
+                            <label for="accommodationNights" class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_16">Hány éjszakára?</label>
+                            <input type="number" id="accommodationNights" min="1" max="99" class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_4">Ételallergia / Üzenet</label>
+                    <textarea class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white" rows="3"></textarea>
+                </div>
+                <button type="submit" class="w-full btn-vintage mt-4" data-key="rsvp.button_1">Küldés</button>
+            </form>
+        </div>
+    </section>
+
+    
+
+    
+
+    <!-- GALÉRIA SZEKCIÓ
+         A galeria kepei gyujtemeny-tetelek (data-item + data-field="image"), a
+         cimsor pedig szandekosan nem szerkesztheto ebben a sablonban. -->
+    
+
+    
+
+    <footer class="py-12 text-center text-sm text-gray-500 uppercase tracking-widest bg-white">
+        <span class="name-sync" data-key="footer.label_1">Anna &amp; Balázs</span> | <span class="date-sync" data-date-format="nagybetus" data-key="footer.label_2">2027. JÚNIUS 6.</span>
+    </footer>
+
+    
+
+<!-- Galéria nagyító: a galéria képei kattintásra nagyban nyílnak meg, lapozással.
+     NEM szerkesztő-vezérlő, ezért a kész oldalon is megmarad (lásd OldalGenerator.szerkesztotLevesz). -->
+<div id="lightbox-modal" class="fixed inset-0 z-[9998] bg-black/90 hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Galéria nagyító">
+    <button id="lightbox-close" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition-colors" aria-label="Bezárás">×</button>
+    <button id="lightbox-prev" type="button" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition-colors" aria-label="Előző kép">‹</button>
+    <img id="lightbox-img" src="" alt="Galéria kép nagyban" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+    <button id="lightbox-next" type="button" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition-colors" aria-label="Következő kép">›</button>
+    <span id="lightbox-counter" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/80 text-sm tracking-widest"></span>
+</div>
+
+
+
+<!-- Alapallapot: elonezet + egyszeri tipp a szerkesztes-gombhoz. -->
+<style id="szerkeszto-tipp-stilus">
+    /* Sablonfuggetlen: sajat id-szelektor, nem Tailwind - minden palettan ugyanugy nez ki. */
+    #szerkeszto-tipp {
+        position: fixed;
+        z-index: 5000;                       /* toolbar (100/1000) folott, modalok (9998) alatt */
+        max-width: min(19rem, calc(100vw - 16px));
+        background: #ffffff;
+        color: #1a202c;
+        border: 1px solid rgba(26, 32, 44, 0.08);
+        border-left: 4px solid #e67e22;
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        padding: 12px 36px 12px 14px;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.45;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity .25s ease, transform .25s ease;
+    }
+    #szerkeszto-tipp.lathato { opacity: 1; transform: translateY(0); }
+    #szerkeszto-tipp .tipp-cim { margin: 0 0 2px; font-weight: 700; font-size: 13.5px; }
+    #szerkeszto-tipp .tipp-szoveg { margin: 0; color: #4a5568; }
+    #szerkeszto-tipp .tipp-bezar {
+        position: absolute; top: 6px; right: 6px; width: 24px; height: 24px;
+        border: 0; border-radius: 6px; background: transparent; color: #a0aec0;
+        font-size: 16px; line-height: 1; cursor: pointer;
+    }
+    #szerkeszto-tipp .tipp-bezar:hover { background: rgba(0, 0, 0, .06); color: #1a202c; }
+    #szerkeszto-tipp .tipp-nyil {
+        position: absolute; bottom: -7px; width: 14px; height: 14px;
+        background: #ffffff; transform: rotate(45deg);
+        border-right: 1px solid rgba(26, 32, 44, .08);
+        border-bottom: 1px solid rgba(26, 32, 44, .08);
+    }
+    @media (prefers-reduced-motion: reduce) { #szerkeszto-tipp { transition: none; } }
+</style>
+
+
+<script>
+    /* Visszajelzes az RSVP urlaphoz. A sablon inline onsubmit-je ezt hivja; a
+       szerkeszto toastja (#toast-notification) a kesz oldalon mar nincs meg, ezert
+       sajat elemet teszunk ki. */
+    function showToast(message) {
+        let toast = document.getElementById('vintage-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'vintage-toast';
+            toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);'
+                + 'background:#3d3d3d;color:#fff;padding:12px 22px;border-radius:4px;font-size:14px;'
+                + 'letter-spacing:.05em;z-index:9999;display:none;box-shadow:0 8px 24px rgba(0,0,0,.2)';
+            document.body.appendChild(toast);
+        }
+        toast.innerText = message;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    /* RSVP bekuldes a sajat backendnek (POST /api/rsvp/submit).
+       A projectId es az API-alap a generalt <html> data-project-id / data-rsvp-api
+       attributumaibol jon (OldalGenerator); a korabban generalt oldalakon ezek meg
+       nincsenek meg - ott marad a sablon inline onsubmit-je (szimulalt toast).
+       A sablon urlapjan nincsenek id-k es name-ek, ezert a mezoket a tipusuk
+       alapjan olvassuk ki; a reszvetel-select opcioi szerkesztheto szovegek
+       (data-key), ezert NEM az erteket, hanem a poziciot kuldjuk (0 = igen).
+       A rejtett "website" mezo honeypot: a vakon kitolto botok bekuldeset a
+       szerver al-sikerrel elnyeli. */
+    /* A kiserok nev/kor sorai a megadott letszam szerint (a letszam a bekuldot
+       IS tartalmazza, ezert kiserok = letszam - 1); a beirt ertekek megmaradnak. */
+    function kiserokFrissit() {
+        const tarolo = document.getElementById('guestDetails');
+        const szamlalo = document.getElementById('guests');
+        if (!tarolo || !szamlalo) return;
+        const darab = Math.min(6, Math.max(0, (parseInt(szamlalo.value, 10) || 1) - 1));
+        const nevek = [], korok = [];
+        for (let i = 1; i <= 6; i++) {
+            const n = document.getElementById('kiseroNev' + i);
+            const k = document.getElementById('kiseroKor' + i);
+            nevek[i] = n ? n.value : '';
+            korok[i] = k ? k.value : '';
+        }
+        let html = '';
+        for (let i = 1; i <= darab; i++) {
+            html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 border border-gray-200 bg-white/70">'
+                + '<div><label for="kiseroNev' + i + '" class="block text-xs uppercase tracking-widest mb-1">' + i + '. kísérő neve</label>'
+                + '<input type="text" id="kiseroNev' + i + '" class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white"></div>'
+                + '<div><label for="kiseroKor' + i + '" class="block text-xs uppercase tracking-widest mb-1">Életkora (ha gyerek)</label>'
+                + '<input type="number" id="kiseroKor' + i + '" min="0" max="17" class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white"></div></div>';
+        }
+        tarolo.innerHTML = html;
+        for (let i = 1; i <= darab; i++) {
+            if (nevek[i]) document.getElementById('kiseroNev' + i).value = nevek[i];
+            if (korok[i]) document.getElementById('kiseroKor' + i).value = korok[i];
+        }
+    }
+
+    /* A szallas-reszletek (fo/ejszaka) csak bejelolt igeny mellett latszanak. */
+    function szallasFrissit() {
+        const kapcsolo = document.getElementById('needAccommodation');
+        const reszletek = document.getElementById('accommodationDetails');
+        if (!kapcsolo || !reszletek) return;
+        reszletek.classList.toggle('hidden', !kapcsolo.checked);
+        if (!kapcsolo.checked) {
+            document.getElementById('accommodationPeople').value = '';
+            document.getElementById('accommodationNights').value = '';
+        }
+    }
+
+    (function () {
+        const form = document.getElementById('rsvp-form');
+        const projectId = document.documentElement.getAttribute('data-project-id');
+        const api = document.documentElement.getAttribute('data-rsvp-api') || '';
+        if (!form || !projectId) return;
+
+        form.removeAttribute('onsubmit');
+
+        const honeypot = document.createElement('input');
+        honeypot.type = 'text';
+        honeypot.name = 'website';
+        honeypot.tabIndex = -1;
+        honeypot.autocomplete = 'off';
+        honeypot.setAttribute('aria-hidden', 'true');
+        honeypot.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+        form.appendChild(honeypot);
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const mezo = (valaszto) => form.querySelector(valaszto);
+            const ertek = (valaszto) => {
+                const elem = mezo(valaszto);
+                return elem ? elem.value.trim() : '';
+            };
+            const valasztas = mezo('select');
+            const btn = mezo('button[type="submit"]');
+            if (btn) btn.disabled = true;
+
+            // Kiserok nevei (korral) es a szallasigeny strukturaltan mennek -
+            // a backend a rsvp_valaszok oszlopaiba menti, az Excelben kulon oszlop.
+            const kiserokDarab = Math.min(6, Math.max(0, (parseInt(ertek('#guests'), 10) || 1) - 1));
+            const kiserokNevek = [];
+            for (let i = 1; i <= kiserokDarab; i++) {
+                const kiseroNev = ertek('#kiseroNev' + i);
+                if (!kiseroNev) continue;
+                const kiseroKor = ertek('#kiseroKor' + i);
+                kiserokNevek.push(kiseroNev + (kiseroKor ? ' (' + kiseroKor + ' éves)' : ''));
+            }
+            const payload = {
+                projectId: projectId,
+                nev: ertek('input[type="text"]:not([name="website"])'),
+                email: '',
+                reszvetel: (valasztas && valasztas.selectedIndex === 1) ? 'nem' : 'igen',
+                kiserok: ertek('#guests'),
+                etrend: '',
+                uzenet: ertek('textarea'),
+                website: honeypot.value
+            };
+            // Opcionalis mezok: ures/ertelmetlen ertek eseten a kulcs kimarad.
+            const sajatEletkor = parseInt(ertek('#guestAge'), 10);
+            if (!isNaN(sajatEletkor) && sajatEletkor >= 1 && sajatEletkor <= 120) {
+                payload.eletkor = sajatEletkor;
+            }
+            if (kiserokNevek.length > 0) {
+                payload.kiserokNevek = kiserokNevek.join(', ').slice(0, 300);
+            }
+            const szallas = mezo('#needAccommodation');
+            if (szallas && szallas.checked) {
+                payload.szallasKeres = true;
+                const szallasFo = parseInt(ertek('#accommodationPeople'), 10);
+                const szallasEj = parseInt(ertek('#accommodationNights'), 10);
+                if (!isNaN(szallasFo) && szallasFo >= 1 && szallasFo <= 99) payload.szallasFo = szallasFo;
+                if (!isNaN(szallasEj) && szallasEj >= 1 && szallasEj <= 99) payload.szallasEjszaka = szallasEj;
+            }
+            fetch(api + '/api/rsvp/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(function (valasz) {
+                if (!valasz.ok) throw new Error('HTTP ' + valasz.status);
+                showToast('Köszönjük a visszajelzést!');
+                form.reset();
+                kiserokFrissit();
+                szallasFrissit();
+            }).catch(function () {
+                showToast('Nem sikerült elküldeni a visszajelzést. Kérjük, próbáld újra később.');
+            }).finally(function () {
+                if (btn) btn.disabled = false;
+            });
+        });
+    })();
+
+    /* Visszaszamlalo.
+       A szerkesztoben a `targetDate` valtozot a datum-szinkron tartotta karban; itt a
+       datumot ugyanazzal a parserrel az OLDALROL olvassuk ki (.date-sync), igy a
+       vendeg altal beirt datum jon ki a kesz oldalon is. */
+    const ALAP_ORA = 14, ALAP_PERC = 30;
+    const HONAP_NEVEK = {
+        'január': 0, 'február': 1, 'március': 2, 'április': 3, 'május': 4, 'június': 5,
+        'július': 6, 'augusztus': 7, 'szeptember': 8, 'október': 9, 'november': 10, 'december': 11
+    };
+
+    function parseHungarianDate(text) {
+        const cleaned = (text || '').toLowerCase();
+        const timeMatch = cleaned.match(/(\d{1,2}):(\d{2})/);
+        const hour = timeMatch ? parseInt(timeMatch[1], 10) : ALAP_ORA;
+        const minute = timeMatch ? parseInt(timeMatch[2], 10) : ALAP_PERC;
+
+        // Az idot kivagjuk, kulonben a szamai osszekeverednenek a nappal/honappal
+        const numbers = cleaned.replace(/\d{1,2}:\d{2}/g, ' ').match(/\d+/g);
+        if (!numbers || numbers.length < 2) return null;
+
+        let year = parseInt(numbers[0], 10);
+        if (year < 100) year += 2000;
+
+        let monthIndex = null;
+        for (let nev in HONAP_NEVEK) {
+            if (cleaned.includes(nev)) { monthIndex = HONAP_NEVEK[nev]; break; }
+        }
+
+        let day;
+        if (monthIndex === null) {
+            if (numbers.length < 3) return null;
+            monthIndex = parseInt(numbers[1], 10) - 1;   // szamjegyes alak: 2027.06.06
+            day = parseInt(numbers[2], 10);
+        } else {
+            day = parseInt(numbers[1], 10);              // honapneves alak: 2027. JÚNIUS 6.
+        }
+
+        const parsed = new Date(year, monthIndex, day, hour, minute, 0);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    const datumElem = document.querySelector('.date-sync');
+    const targetDate = (datumElem && parseHungarianDate(datumElem.textContent))
+        || new Date(2027, 5, 6, 14, 30, 0);
+
+    function updateCountdown() {
+        const napElem = document.getElementById('days');
+        if (!napElem) return;
+        const diff = targetDate.getTime() - new Date().getTime();
+        const ertekek = diff > 0
+            ? [Math.floor(diff / (1000 * 60 * 60 * 24)),
+               Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+               Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+               Math.floor((diff % (1000 * 60)) / 1000)]
+            : [0, 0, 0, 0];
+
+        ['days', 'hours', 'minutes', 'seconds'].forEach((azonosito, i) => {
+            const el = document.getElementById(azonosito);
+            if (el) el.innerText = String(ertekek[i]).padStart(2, '0');
+        });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* Mobil menu: nyitas a gombbal, zaras menupontra kattintva. */
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+    }
+
+    /* Gordulo horgony-ugras a fix nav magassaganak levonasaval. */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (!targetElement) return;
+            e.preventDefault();
+            const nav = document.querySelector('nav');
+            const navHeight = nav ? nav.offsetHeight : 0;
+            window.scrollTo({
+                top: targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight,
+                behavior: 'smooth'
+            });
+        });
+    });
+
+        /* 4. Fotogaleria nagyito - lapozassal.
+           A kep forrasa a csempe sajat <img>-je, NEM a data-full: a galeria-csempek a
+           generalaskor az ELSO csempebol klonozodnak, tehat mind ugyanazt a data-full
+           erteket orokolne - minden nagyitas az elso fotot mutatna. */
+        function lbForras(csempe) {
+            const kep = csempe.querySelector('img');
+            return kep ? kep.getAttribute('src') : '';
+        }
+
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const closeLightbox = document.getElementById('lightbox-close')
+            || document.getElementById('close-lightbox');
+        if (lightboxModal && lightboxImg) {
+            let csempek = [];
+            let lbIndex = 0;
+
+            function lbMutat(uj) {
+                if (!csempek.length) {
+                    return;
+                }
+                lbIndex = (uj + csempek.length) % csempek.length;   // korbeer
+                lightboxImg.src = lbForras(csempek[lbIndex]);
+                if (lightboxCounter) {
+                    lightboxCounter.textContent = (lbIndex + 1) + ' / ' + csempek.length;
+                }
+            }
+
+            function lbNyit(csempe) {
+                csempek = Array.from(document.querySelectorAll('.gallery-item'))
+                    .filter(function (cs) { return lbForras(cs); });
+                const hol = csempek.indexOf(csempe);
+                if (hol < 0) {
+                    return;
+                }
+                lbMutat(hol);
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function hideLightbox() {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+                lightboxImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            document.addEventListener('click', function (e) {
+                // A szerkeszto vezerloi (torles, kepcsere-overlay, gombok) nem nyitjak a nagyitot.
+                if (e.target.closest('.card-delete-btn, .image-edit-overlay, button, a, input')) {
+                    return;
+                }
+                const csempe = e.target.closest('.gallery-item');
+                if (csempe && lbForras(csempe)) {
+                    lbNyit(csempe);
+                }
+            });
+
+            if (closeLightbox) closeLightbox.addEventListener('click', hideLightbox);
+            const lbElozo = document.getElementById('lightbox-prev');
+            const lbKovetkezo = document.getElementById('lightbox-next');
+            if (lbElozo) lbElozo.addEventListener('click', function () { lbMutat(lbIndex - 1); });
+            if (lbKovetkezo) lbKovetkezo.addEventListener('click', function () { lbMutat(lbIndex + 1); });
+
+            lightboxModal.addEventListener('click', function (e) {
+                if (e.target === lightboxModal) hideLightbox();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (lightboxModal.classList.contains('hidden')) {
+                    return;
+                }
+                if (e.key === 'Escape') hideLightbox();
+                else if (e.key === 'ArrowLeft') lbMutat(lbIndex - 1);
+                else if (e.key === 'ArrowRight') lbMutat(lbIndex + 1);
+            });
+        }
+
+    /* ----- TERKEP A MENTETT CIMRE ---------------------------------------------
+       A kesz oldalon a cim mar nem szerkesztheto, es a szerkeszto input-figyeloje
+       sincs meg; a site-JSON viszont CSAK a szoveget orzi (data-key), a terkep
+       URL-jet nem - az iframe-en nincs data-key, igy a buildSiteJson() sem menti,
+       az OldalGenerator sem irja at. Enelkul a sablonba beegetett gyari cim
+       maradna a terkepen. Ezert betolteskor egyszer ujraszamoljuk a tenylegesen
+       megjelenitett cimbol.
+
+       A .map-sync[data-map] kulcs koti ossze a cim-elemeket az iframe-mel
+       (data-map-embed) es a "Megnyitas Google Terkepen" linkkel (data-map-link).
+       Egy kulcshoz tobb cim-elem is tartozhat (pl. helyszin neve + utca), ilyenkor
+       DOM-sorrendben, vesszovel fuzzuk ossze - ugyanaz a szabaly, mint a szerkeszto
+       frissitTerkep() fuggvenyeben. */
+    function frissitTerkep(kulcs) {
+        const reszek = [];
+        document.querySelectorAll(`.map-sync[data-map="${kulcs}"]`).forEach(el => {
+            const szoveg = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (szoveg) reszek.push(szoveg);
+        });
+        const keres = reszek.join(', ');
+        // Ures cimnel nincs mit mutatni: a terkep-blokk rejtve. (Az ujonnan
+        // generalt oldalakrol az OldalGenerator mar el is tavolitja - ez a
+        // korabban generalt oldalak vedovonala, hogy a sablon teszt-cimenek
+        // terkepe ne latsszon valodi helyszinnek.)
+        if (!keres) {
+            document.querySelectorAll(`iframe[data-map-embed="${kulcs}"]`).forEach(frame => {
+                (frame.parentElement || frame).style.display = 'none';
+            });
+            document.querySelectorAll(`a[data-map-link="${kulcs}"], [data-copy-map="${kulcs}"]`)
+                .forEach(el => { el.style.display = 'none'; });
+            return;
+        }
+        const kodolt = encodeURIComponent(keres);
+
+        document.querySelectorAll(`iframe[data-map-embed="${kulcs}"]`).forEach(frame => {
+            // Csak tenyleges elteresnel irunk src-t: ha a cim nem valtozott a gyarihoz
+            // kepest, a mar betoltott iframe-et nem toltjuk ujra feleslegesen.
+            if (frame.dataset.mapQuery === keres) return;
+            frame.dataset.mapQuery = keres;
+            frame.src = `https://maps.google.com/maps?q=${kodolt}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+        });
+
+        document.querySelectorAll(`a[data-map-link="${kulcs}"]`).forEach(link => {
+            link.href = `https://maps.google.com/?q=${kodolt}`;
+        });
+    }
+
+    const terkepKulcsok = new Set();
+    document.querySelectorAll('.map-sync[data-map]').forEach(el => terkepKulcsok.add(el.dataset.map));
+    terkepKulcsok.forEach(frissitTerkep);
+</script></body>
+</html>
