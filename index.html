@@ -471,12 +471,17 @@
 
                 <div>
                     <label class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_2">Ott leszel?</label>
-                    <select class="w-full p-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white">
-                        <!-- Az <option>-on a contenteditable nem mukodik (a bongeszo natav
-                             widgetet rajzol) - a data-key round-trip viszont megmarad. -->
-                        <option data-key="rsvp.text_2">Igen, ott leszünk!</option>
-                        <option data-key="rsvp.text_3">Sajnos nem tudunk menni.</option>
-                    </select>
+                    <div class="relative">
+                        <select class="w-full appearance-none pl-3 pr-10 py-3 border border-gray-200 focus:outline-none focus:border-[rgb(var(--vintage-gold))] bg-white cursor-pointer">
+                            <!-- Az <option>-on a contenteditable nem mukodik (a bongeszo natav
+                                 widgetet rajzol) - a data-key round-trip viszont megmarad. -->
+                            <option data-key="rsvp.text_2">Igen, ott leszünk!</option>
+                            <option data-key="rsvp.text_3">Sajnos nem tudunk menni.</option>
+                        </select>
+                        <svg class="w-4 h-4 text-gray-500 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs uppercase tracking-widest mb-1" data-key="rsvp.label_3">Vendégek száma</label>
